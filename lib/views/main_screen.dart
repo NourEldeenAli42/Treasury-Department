@@ -8,24 +8,35 @@ class MainScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Flutter Demo')),
+      appBar: AppBar(title: const Text('Flutter Demo')),
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: BoxDecoration(color: Colors.blue),
-              child: Text('Navigation Drawer'),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Theme.of(context).primaryColor,
+                    Theme.of(context).colorScheme.secondary,
+                  ],
+                ),
+              ),
+              child: Image.asset('assets/UniLogo.png', width: 100, height: 100),
             ),
             ListTile(
-              title: Text('الرئيسية'),
+              leading: Icon(
+                Icons.home,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              title: const Text('الرئيسية'),
               onTap: () {
                 Navigator.pop(context);
                 context.go('/'); // Navigate to HomeView using GoRouter
               },
             ),
             ListTile(
-              title: Text('إدارة الطلاب'),
+              title: const Text('إدارة الطلاب'),
               onTap: () {
                 Navigator.pop(context);
                 context.go(
@@ -34,7 +45,7 @@ class MainScreen extends StatelessWidget {
               },
             ),
             ListTile(
-              title: Text('Settings'),
+              title: const Text('Settings'),
               onTap: () {
                 // Handle navigation to Settings
                 Navigator.pop(context);

@@ -17,9 +17,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       routerConfig: AppRouter.appRouter,
       title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.orange),
-      ),
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.orange)),
     );
   }
 }

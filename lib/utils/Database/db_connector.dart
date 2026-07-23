@@ -31,14 +31,14 @@ class DBConnector {
     name VARCHAR(50) NOT NULL,
     national_id INT UNIQUE NOT NULL,
     department VARCHAR(50) NOT NULL,
-    level INT NOT NULL,
+    level INT NOT NULL
 );
     ''');
     await db.execute('''
       CREATE TABLE Semesters (
     semester_id INT PRIMARY KEY,
     semester_name VARCHAR(30) NOT NULL,    
-    cost DECIMAL(10, 2) NOT NULL,
+    cost DECIMAL(10, 2) NOT NULL
 );
     ''');
 
@@ -56,7 +56,7 @@ class DBConnector {
       CREATE TABLE Services (
     service_id INT AUTO_INCREMENT PRIMARY KEY,
     service_name VARCHAR(100) NOT NULL,
-    cost DECIMAL(10, 2) NOT NULL,
+    cost DECIMAL(10, 2) NOT NULL
 );
     ''');
 
