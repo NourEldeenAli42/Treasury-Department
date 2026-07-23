@@ -91,8 +91,10 @@ class HomeView extends StatelessWidget {
                         border: OutlineInputBorder(),
                       ),
                       onSubmitted: (value) async {
+                        final id = int.tryParse(value);
+                        if (id == null) return;
                         context.read<StudentSearchBloc>().add(
-                          SearchStudentByIdEvent(int.parse(value)),
+                          SearchStudentByIdEvent(id),
                         );
                       },
                     );
