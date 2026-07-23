@@ -1,4 +1,6 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:treasury_department/controllers/student_search/bloc/student_search_bloc.dart';
 import 'package:treasury_department/views/home_view.dart';
 import 'package:treasury_department/views/main_screen.dart';
 import 'package:treasury_department/views/students_view.dart';
@@ -17,7 +19,13 @@ class AppRouter {
           // Tab 1: Home
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/', builder: (context, state) => const HomeView()),
+              GoRoute(
+                path: '/',
+                builder: (context, state) => BlocProvider(
+                  create: (context) => StudentSearchBloc(),
+                  child: const HomeView(),
+                ),
+              ),
             ],
           ),
 
