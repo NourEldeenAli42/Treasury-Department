@@ -9,9 +9,13 @@ part 'student_search_state.dart';
 
 class StudentSearchCubit extends Cubit<StudentSearchState> {
   StudentSearchCubit() : super(StudentSearchInitial());
+
+  late final List<Student> allStudents;
+
   Future<List<Student>> loadAllStudents() async {
     emit(StudentSearchLoading());
     final List<Student> results = await StudentCRUD.getAllStudents();
+    allStudents = results;
     if (results.isEmpty) {
       emit(StudentSearchError(message: 'لا يوجد طلاب في قاعدة البيانات'));
       return [];
@@ -22,8 +26,7 @@ class StudentSearchCubit extends Cubit<StudentSearchState> {
 
   Future<List<Student>> searchStudents(String query) async {
     emit(StudentSearchLoading());
-    final List<Student> results = await StudentCRUD.getAllStudents();
-    final filteredResults = results.where((student) {
+    final filteredResults = allStudents.where((student) {
       final nameLower = student.name.toLowerCase();
       final id = student.studentId.toString();
       final nationalId = student.nationalId.toString();
