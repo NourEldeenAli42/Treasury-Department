@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:treasury_department/controllers/student_search/bloc/student_search_bloc.dart';
 import 'package:treasury_department/shared/enums/department.dart';
 import 'package:treasury_department/utils/Data%20Models/student_data_model.dart';
 
 class CreateStudentDialog extends StatefulWidget {
-  final int studentId;
+  final int? studentId;
   final Student? student;
-  const CreateStudentDialog({super.key, required this.studentId, this.student});
+  final Function(Student) onSubmit;
+  const CreateStudentDialog({super.key, this.studentId, this.student, required this.onSubmit});
 
   @override
   State<CreateStudentDialog> createState() => _CreateStudentDialogState();
@@ -144,8 +143,8 @@ class _CreateStudentDialogState extends State<CreateStudentDialog> {
                 if (!_formKey.currentState!.validate()) {
                   return;
                 }
-                context.read<StudentSearchBloc>().add(
-                  CreateStudentEvent(
+                widget.onSubmit(
+                  Student(
                     studentId: int.parse(_idController.text),
                     name: _nameController.text,
                     nationalId: int.parse(_nationalIdController.text),

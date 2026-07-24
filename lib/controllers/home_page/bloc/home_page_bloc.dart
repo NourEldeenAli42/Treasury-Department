@@ -6,13 +6,18 @@ import 'package:treasury_department/shared/enums/department.dart';
 import 'package:treasury_department/utils/Data%20Models/student_data_model.dart';
 import 'package:treasury_department/utils/Database/Tables%20CRUD/student_crud.dart';
 
-part 'student_search_event.dart';
-part 'student_search_state.dart';
+part 'home_page_event.dart';
+part 'home_page_state.dart';
 
-class StudentSearchBloc extends Bloc<StudentSearchEvent, StudentSearchState> {
-  StudentSearchBloc() : super(StudentSearchInitial()) {
-    on<StudentSearchEvent>((event, emit) async {
+class HomePageBloc extends Bloc<HomePageEvent, HomePageState> {
+  HomePageBloc() : super(StudentSearchInitial()) {
+    on<HomePageEvent>((event, emit) async {
       if (event is SearchStudentByIdEvent) {
+        log('Searching for student with ID: ${event.studentId}');
+        if (event.studentId <= 0) {
+          emit(StudentSearchInitial());
+          return;
+        }
         emit(StudentSearchLoading());
         final student = await StudentCRUD.getStudentById(event.studentId);
         if (student != null) {
@@ -41,13 +46,17 @@ class StudentSearchBloc extends Bloc<StudentSearchEvent, StudentSearchState> {
               level: event.level,
             ),
           );
-          emit(StudentSearchSuccess(Student(
-            studentId: event.studentId,
-            name: event.name,
-            nationalId: event.nationalId,
-            department: event.department,
-            level: event.level,
-          )));
+          emit(
+            StudentSearchSuccess(
+              Student(
+                studentId: event.studentId,
+                name: event.name,
+                nationalId: event.nationalId,
+                department: event.department,
+                level: event.level,
+              ),
+            ),
+          );
         } else {
           final newStudent = Student(
             studentId: event.studentId,

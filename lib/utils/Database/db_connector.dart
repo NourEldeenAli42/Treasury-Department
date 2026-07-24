@@ -22,6 +22,12 @@ class DBConnector {
 
   static Database get db => _db;
 
+  static Future<void> temp() async {
+    await _db.execute('''
+DELETE FROM Students ;
+''');
+  }
+
   static Future<void> createTables(Database db) async {
     await db.delete('users');
 

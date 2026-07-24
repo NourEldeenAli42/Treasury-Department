@@ -11,7 +11,7 @@ class DataField extends StatelessWidget {
       children: [
         Text(label, style: Theme.of(context).textTheme.labelLarge),
         const SizedBox(height: 4),
-        Text(value, style: Theme.of(context).textTheme.bodyLarge),
+        SelectableText(value, style: Theme.of(context).textTheme.bodyLarge),
       ],
     );
   }

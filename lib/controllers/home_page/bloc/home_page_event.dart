@@ -1,16 +1,15 @@
-part of 'student_search_bloc.dart';
+part of 'home_page_bloc.dart';
 
 @immutable
-sealed class StudentSearchEvent {
-}
+sealed class HomePageEvent {}
 
-class SearchStudentByIdEvent extends StudentSearchEvent {
+class SearchStudentByIdEvent extends HomePageEvent {
   final int studentId;
 
   SearchStudentByIdEvent(this.studentId);
 }
 
-class CreateStudentEvent extends StudentSearchEvent {
+class CreateStudentEvent extends HomePageEvent {
   final int studentId;
   final String name;
   final int nationalId;
@@ -25,6 +24,7 @@ class CreateStudentEvent extends StudentSearchEvent {
     required this.level,
   });
 }
-class ClearStudentEvent extends StudentSearchEvent {}
 
-class EnterEditModeEvent extends StudentSearchEvent {}
+class ClearStudentEvent extends HomePageEvent {}
+
+class EnterEditModeEvent extends HomePageEvent {}
