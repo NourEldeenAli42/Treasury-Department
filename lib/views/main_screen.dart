@@ -36,6 +36,10 @@ class MainScreen extends StatelessWidget {
               },
             ),
             ListTile(
+              leading: Icon(
+                Icons.school,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               title: const Text('إدارة الطلاب'),
               onTap: () {
                 Navigator.pop(context);
@@ -45,9 +49,13 @@ class MainScreen extends StatelessWidget {
               },
             ),
             ListTile(
-              title: const Text('Settings'),
+              leading: Icon(
+                Icons.account_balance,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              title: const Text('التعاملات المالية'),
               onTap: () {
-                // Handle navigation to Settings
+                
                 Navigator.pop(context);
               },
             ),

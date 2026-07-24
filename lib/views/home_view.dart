@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:treasury_department/controllers/student_search/bloc/student_search_bloc.dart';
+import 'package:treasury_department/controllers/home_page/bloc/home_page_bloc.dart';
 import 'package:treasury_department/shared/enums/department.dart';
 import 'package:treasury_department/shared/widgets/data_field.dart';
 import 'package:treasury_department/shared/widgets/global_snackbar.dart';
@@ -12,7 +12,7 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<StudentSearchBloc, StudentSearchState>(
+    return BlocListener<HomePageBloc, HomePageState>(
       listener: (context, state) {
         if (state is StudentSearchError) {
           GlobalSnackBar.showError(context, message: state.message);
@@ -20,8 +20,21 @@ class HomeView extends StatelessWidget {
             context: context,
             builder: (builderContext) {
               return BlocProvider.value(
-                value: context.read<StudentSearchBloc>(),
-                child: CreateStudentDialog(studentId: state.studentId),
+                value: context.read<HomePageBloc>(),
+                child: CreateStudentDialog(
+                  studentId: state.studentId,
+                  onSubmit: (updatedStudent) {
+                    context.read<HomePageBloc>().add(
+                      CreateStudentEvent(
+                        studentId: updatedStudent.studentId,
+                        name: updatedStudent.name,
+                        nationalId: updatedStudent.nationalId,
+                        department: updatedStudent.department,
+                        level: updatedStudent.level,
+                      ),
+                    );
+                  },
+                ),
               );
             },
           );
@@ -81,9 +94,14 @@ class HomeView extends StatelessWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: BlocBuilder<StudentSearchBloc, StudentSearchState>(
+                child: BlocBuilder<HomePageBloc, HomePageState>(
                   builder: (context, state) {
                     return TextField(
+                      controller: state is StudentLoaded
+                          ? TextEditingController(
+                              text: state.student.studentId.toString(),
+                            )
+                          : null,
                       enabled: state is! StudentLoaded,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       decoration: const InputDecoration(
@@ -93,7 +111,7 @@ class HomeView extends StatelessWidget {
                       onSubmitted: (value) async {
                         final id = int.tryParse(value);
                         if (id == null) return;
-                        context.read<StudentSearchBloc>().add(
+                        context.read<HomePageBloc>().add(
                           SearchStudentByIdEvent(id),
                         );
                       },
@@ -103,7 +121,7 @@ class HomeView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            BlocBuilder<StudentSearchBloc, StudentSearchState>(
+            BlocBuilder<HomePageBloc, HomePageState>(
               builder: (context, state) {
                 if (state is StudentLoaded) {
                   return Row(
@@ -132,9 +150,7 @@ class HomeView extends StatelessWidget {
                       const Spacer(),
                       IconButton(
                         onPressed: () {
-                          context.read<StudentSearchBloc>().add(
-                            ClearStudentEvent(),
-                          );
+                          context.read<HomePageBloc>().add(ClearStudentEvent());
                         },
                         color: Theme.of(context).colorScheme.onError,
                         style: IconButton.styleFrom(
@@ -149,10 +165,21 @@ class HomeView extends StatelessWidget {
                             context: context,
                             builder: (builderContext) {
                               return BlocProvider.value(
-                                value: context.read<StudentSearchBloc>(),
+                                value: context.read<HomePageBloc>(),
                                 child: CreateStudentDialog(
                                   studentId: state.student.studentId,
                                   student: state.student,
+                                  onSubmit: (updatedStudent) {
+                                    context.read<HomePageBloc>().add(
+                                      CreateStudentEvent(
+                                        studentId: updatedStudent.studentId,
+                                        name: updatedStudent.name,
+                                        nationalId: updatedStudent.nationalId,
+                                        department: updatedStudent.department,
+                                        level: updatedStudent.level,
+                                      ),
+                                    );
+                                  },
                                 ),
                               );
                             },

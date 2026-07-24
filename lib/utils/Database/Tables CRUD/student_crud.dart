@@ -35,6 +35,14 @@ class StudentCRUD {
     if (maps.isNotEmpty) {
       return Student.fromMap(maps.first);
     }
+    final List<Map<String, dynamic>> mapsByNationalId = await db.query(
+      'Students',
+      where: 'national_id = ?',
+      whereArgs: [studentId],
+    );
+    if (mapsByNationalId.isNotEmpty) {
+      return Student.fromMap(mapsByNationalId.first);
+    }
     return null;
   }
 
